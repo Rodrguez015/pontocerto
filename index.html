@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ponto Certo: descubra seu caminho no tricô</title>
+<style>
+:root{--bg:#FFF8F1;--card:#fff;--fg:#2E2530;--mut:#5F5560;--ink:#4B2A4F;--cor:#C93F56;--cor2:#8F2A3C;--sol:#F2B134;--rosa:#FDE4E8;--line:#E3D8DC;--ok:#2E7D6E;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1F1521;--card:#2B1F2E;--fg:#F3EAF1;--mut:#CDBFCB;--ink:#F3EAF1;--rosa:#3A2433;--line:#4A3852;--ok:#5CC2AE}}
+:root[data-theme="dark"]{--bg:#1F1521;--card:#2B1F2E;--fg:#F3EAF1;--mut:#CDBFCB;--ink:#F3EAF1;--rosa:#3A2433;--line:#4A3852;--ok:#5CC2AE}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 system-ui,"Segoe UI",Roboto,Arial,sans-serif}
+h1,h2,h3{font-weight:800;line-height:1.2;color:var(--ink);margin:0 0 12px}
+h1{font-size:clamp(27px,7vw,40px)}h2{font-size:clamp(22px,5.5vw,29px)}h3{font-size:17px;margin-bottom:4px}
+.w{max-width:720px;margin:0 auto;padding:0 20px}
+section{padding:40px 0}
+[hidden]{display:none!important}
+a{color:var(--cor)}
+:focus-visible{outline:3px solid var(--sol);outline-offset:3px}
+.btn{display:block;width:100%;max-width:440px;margin:20px auto 8px;background:var(--cor);color:#fff;text-decoration:none;text-align:center;font:800 18px/1.3 system-ui,Arial,sans-serif;padding:17px 20px;border:0;border-radius:14px;box-shadow:0 5px 0 var(--cor2);cursor:pointer}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--cor2)}
+.small{font-size:14px;color:var(--mut)}
+.hero{background:#4B2A4F;color:#fff;text-align:center;padding:34px 0 44px}
+.hero h1{color:#fff}.hero h1 em{color:var(--sol);font-style:normal}
+.hero p{color:#F3E8F1}.hero .small{color:#E9DAE7}
+.tag{display:inline-block;background:var(--sol);color:#4B2A4F;font-weight:800;font-size:12px;letter-spacing:.06em;padding:6px 12px;border-radius:99px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:12px 0}
+.card p{margin:0;color:var(--mut);font-size:16px}.rosa{background:var(--rosa)}
+.prog{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:6px 0 20px}
+.prog i{display:block;height:100%;width:0;background:var(--cor);transition:width .3s}
+.lbar{height:14px;background:rgba(255,255,255,.22);border-radius:99px;overflow:hidden;margin:26px auto 10px;max-width:440px}
+.lbar i{display:block;height:100%;width:0;background:var(--sol);border-radius:99px}
+.opt{display:block;width:100%;text-align:left;background:var(--card);color:var(--fg);font:600 17px/1.4 system-ui,Arial,sans-serif;border:2px solid var(--line);border-radius:14px;padding:15px 18px;margin:10px 0;min-height:54px;cursor:pointer}
+.opt:hover{border-color:var(--cor)}
+.grid{display:grid;gap:12px}@media(min-width:640px){.g2{grid-template-columns:1fr 1fr}}
+ul.ck{list-style:none;padding:0;margin:0}
+ul.ck li{padding:9px 0 9px 34px;position:relative;border-bottom:1px solid var(--line)}
+ul.ck li:before{content:"\2713";position:absolute;left:0;top:9px;width:24px;height:24px;border-radius:50%;background:var(--ok);color:#fff;text-align:center;font-size:14px;line-height:24px}
+ul.no li:before{content:"\2715";background:var(--cor)}
+.alt{background:var(--card)}
+.price{text-align:center;border:3px solid var(--cor);border-radius:20px;padding:24px 16px;background:var(--card)}
+.price b{display:block;font-size:46px;color:var(--cor);line-height:1.1}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:10px 0}
+summary{cursor:pointer;font-weight:700;color:var(--ink)}
+details p{margin:10px 0 0;color:var(--mut);font-size:16px}
+.final{background:#B8344B;color:#fff;text-align:center}.final h2{color:#fff}
+.final .btn{background:#fff;color:#8F2A3C;box-shadow:0 5px 0 var(--sol)}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));z-index:9}
+.bar .btn{margin:0 auto;padding:13px;font-size:16px}
+.ck-note{background:var(--card);border-bottom:1px solid var(--line);padding:10px 0;font-size:14px;color:var(--mut)}
+.ck-note button{margin-left:8px;font:700 14px system-ui,Arial,sans-serif;padding:6px 12px;border-radius:8px;border:1px solid var(--cor);background:transparent;color:var(--cor);cursor:pointer}
+footer{padding:28px 0 100px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.prog i{transition:none}}
+</style>
+</head>
+<body>
+
+<div class="ck-note" id="cknote" role="region" aria-label="Aviso de cookies"><div class="w">Esta página <b>não usa cookies</b> nem rastreia você. O checkout da Kiwify pode usar cookies próprios (veja a <a href="#cookies" data-open="cookies">política de cookies</a>).<button type="button" id="ckok">Entendi</button></div></div>
+
+<main>
+<!-- QUIZ -->
+<div id="quiz">
+ <header class="hero"><div class="w">
+  <span class="tag">QUIZ RÁPIDO  •  40 SEGUNDOS</span>
+  <h1>Descubra o <em>jeito mais fácil</em> de aprender tricô</h1>
+  <p>Responda 5 perguntas simples e veja o caminho ideal para o seu caso.</p>
+ </div></header>
+ <section><div class="w">
+  <div class="small" id="qcount" aria-live="polite"></div>
+  <div class="prog" role="progressbar" aria-label="Progresso do quiz" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" id="pbar"><i id="pfill"></i></div>
+  <div id="qbox"></div>
+  <p class="small">Suas respostas ficam apenas no seu navegador: não coletamos nem enviamos nenhum dado.</p>
+ </div></section>
+</div>
+
+<!-- CARREGANDO -->
+<div id="load" hidden>
+ <header class="hero"><div class="w" style="padding-top:50px;padding-bottom:50px">
+  <h1 id="lmsg" aria-live="polite">Analisando suas respostas…</h1>
+  <div class="lbar" role="progressbar" aria-label="Analisando suas respostas" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="lpb"><i id="lfill"></i></div>
+  <p class="small" id="lpct">0%</p>
+ </div></header>
+</div>
+
+<!-- RESULTADO -->
+<div id="result" hidden>
+ <header class="hero"><div class="w">
+  <span class="tag">SEU RESULTADO</span>
+  <h1 id="rtitle"></h1>
+  <p id="rtext"></p>
+  <button class="btn" type="button" id="goffer">Ver o guia ideal para mim</button>
+ </div></header>
+</div>
+
+<!-- OFERTA -->
+<div id="offer" hidden>
+ <header class="hero"><div class="w">
+  <span class="tag">GUIA PARA INICIANTES ABSOLUTOS</span>
+  <h1>Aprenda tricô do zero e faça sua primeira peça <em>em poucos dias</em></h1>
+  <p>O <b>Ponto Certo</b> ensina cada movimento, passo a passo e com desenhos. É para quem nunca segurou uma agulha e quer parar de se sentir perdida.</p>
+  <a class="btn" href="https://pay.kiwify.com.br/m5gfh8y" target="_blank" rel="noopener">Quero o Ponto Certo por R$ 26,99</a>
+  <div class="small">Acesso imediato  •  PDF com 29 páginas  •  Leia no celular ou imprima</div>
+ </div></header>
+
+ <section><div class="w">
+  <h2>Você se identifica com isso?</h2>
+  <ul class="ck no">
+   <li>Já tentou assistir vídeos, mas os movimentos passam rápido demais.</li>
+   <li>Comprou agulhas e fios e eles ficaram guardados, sem saber por onde começar.</li>
+   <li>Seu ponto fica apertado, torto ou com buracos, e você acha que “não leva jeito”.</li>
+   <li>Tem medo de errar e ter que desmanchar tudo.</li>
+  </ul>
+  <div class="card rosa"><h3>A boa notícia</h3><p>Isso não é falta de jeito. É falta de um passo a passo calmo, na ordem certa. Foi isso que criei para você.</p></div>
+ </div></section>
+
+ <section class="alt"><div class="w">
+  <h2>Conheça o Ponto Certo</h2>
+  <p>Um guia completo, em linguagem simples, que leva você do primeiro nó ao seu primeiro cachecol, com desenhos, avisos dos erros mais comuns e exercícios.</p>
+  <div class="grid g2">
+   <div class="card"><h3>Tudo na ordem certa</h3><p>Cada capítulo prepara o próximo.</p></div>
+   <div class="card"><h3>Explicado com calma</h3><p>Palavras novas sempre explicadas.</p></div>
+   <div class="card"><h3>Errar sem medo</h3><p>Aprenda a consertar ponto escapado e ponto a mais.</p></div>
+   <div class="card"><h3>Pratique de verdade</h3><p>Exercícios e 3 projetos para ter uma peça pronta.</p></div>
+  </div>
+ </div></section>
+
+ <section><div class="w">
+  <h2>O que você vai aprender</h2>
+  <ul class="ck">
+   <li>Escolher <b>fio e agulhas</b> certos, sem gastar à toa</li>
+   <li>Fazer o <b>nó inicial</b>, montar pontos e arrematar</li>
+   <li><b>Ponto tricô</b> e <b>ponto avesso</b>, movimento por movimento</li>
+   <li>Jarreteira, meia, canelado e ponto arroz</li>
+   <li>Ler seus pontos e <b>contar carreiras</b> sem se perder</li>
+   <li><b>Consertar erros</b> sem desmanchar tudo</li>
+   <li>Aumentar e diminuir pontos, fazer a <b>amostra</b> e ler receitas</li>
+  </ul>
+ </div></section>
+
+ <section class="alt"><div class="w">
+  <h2>3 projetos e vários extras</h2>
+  <div class="grid g2">
+   <div class="card"><h3>1. Paninho de treino</h3><p>Seu primeiro tricô, rápido de fazer.</p></div>
+   <div class="card"><h3>2. Cachecol jarreteira</h3><p>Bonito, útil e ideal para iniciantes.</p></div>
+   <div class="card"><h3>3. Gorro costurado</h3><p>Sem agulha circular, de bebê a adulto.</p></div>
+   <div class="card"><h3>Extras</h3><p>Plano de 7 dias, lista de compras, amostrador, diário de prática e folha de consulta para imprimir.</p></div>
+  </div>
+ </div></section>
+
+ <section><div class="w">
+  <div class="price">
+   <div class="small">Pagamento único</div>
+   <b>R$ 26,99</b>
+   <p>Acesso imediato ao PDF assim que o pagamento for aprovado.</p>
+   <a class="btn" href="https://pay.kiwify.com.br/m5gfh8y" target="_blank" rel="noopener">Comprar agora por R$ 26,99</a>
+   <div class="small">Compra processada pela Kiwify  •  Garantia de 7 dias</div>
+  </div>
+  <div class="card rosa" style="margin-top:20px"><h3>Garantia de 7 dias</h3><p>Se não gostar, peça o reembolso integral em até 7 dias corridos após a compra. Veja a <a href="#reembolso" data-open="reembolso">política de reembolso</a>.</p></div>
+ </div></section>
+
+ <section class="alt"><div class="w">
+  <h2>Este guia é para você se…</h2>
+  <ul class="ck"><li>Nunca tricotou e quer começar do jeito certo</li><li>Já tentou sozinha e desistiu no meio</li><li>Quer um hobby relaxante e prático</li></ul>
+  <h2 style="margin-top:24px">Talvez não seja para você se…</h2>
+  <ul class="ck no"><li>Já tricota com segurança e busca pontos avançados</li><li>Procura aulas em vídeo (este é um guia em PDF)</li></ul>
+ </div></section>
+
+ <section><div class="w">
+  <h2>Perguntas frequentes</h2>
+  <details><summary>Nunca tricotei. Consigo?</summary><p>O guia foi escrito para quem começa do zero, com cada movimento explicado com calma. Seu ritmo e sua prática fazem a diferença.</p></details>
+  <details><summary>Preciso comprar muita coisa?</summary><p>Só fio, um par de agulhas retas, agulha de tapeçaria, tesoura e fita métrica. A lista de compras está no guia.</p></details>
+  <details><summary>Como recebo o material?</summary><p>É um PDF digital. Após a compra aprovada, você recebe o acesso e pode ler no celular, no computador ou imprimir.</p></details>
+  <details><summary>Serve para canhotas?</summary><p>Sim, o guia traz uma orientação para canhotas e canhotos.</p></details>
+ </div></section>
+
+ <section class="final"><div class="w">
+  <h2>Chegou a hora de acertar o ponto</h2>
+  <p>Comece hoje e, em poucos dias, tenha seus primeiros pontos feitos com as suas próprias mãos.</p>
+  <a class="btn" href="https://pay.kiwify.com.br/m5gfh8y" target="_blank" rel="noopener">Quero começar agora por R$ 26,99</a>
+ </div></section>
+
+ <div class="bar"><a class="btn" href="https://pay.kiwify.com.br/m5gfh8y" target="_blank" rel="noopener">Comprar por R$ 26,99</a></div>
+</div>
+</main>
+
+<footer><div class="w small">
+ <p><b>Responsável:</b> [preencha: nome completo ou razão social] • <b>CPF/CNPJ:</b> [preencha] • <b>E-mail de contato:</b> [preencha]</p>
+ <p>Material educativo. Os resultados variam conforme a prática de cada pessoa. Não exibimos depoimentos nem imagens de terceiros nesta página.</p>
+ <details id="privacidade"><summary>Política de privacidade</summary><p>Esta página não coleta dados pessoais: o quiz roda no seu navegador e as respostas não são enviadas nem guardadas. Não usamos ferramentas de análise, pixels ou rastreadores. Ao clicar em comprar, você vai ao checkout da Kiwify, que coleta apenas os dados necessários para pagamento e entrega, conforme a política dela. Pela LGPD, você pode pedir acesso, correção ou exclusão de dados ao e-mail de contato acima.</p></details>
+ <details id="termos"><summary>Termos de uso</summary><p>O Ponto Certo é um material educativo digital em PDF, para uso pessoal. É proibido revender, copiar, compartilhar ou distribuir o conteúdo sem autorização, pois ele é protegido por direitos autorais. Não garantimos resultados específicos, que dependem da prática de cada pessoa. Aplica-se a lei brasileira, com foro no domicílio do consumidor.</p></details>
+ <details id="cookies"><summary>Política de cookies</summary><p>Esta página não define cookies nem usa armazenamento local. O checkout da Kiwify, que abre em outra página, pode usar cookies próprios; consulte a política dela.</p></details>
+ <details id="reembolso"><summary>Política de reembolso</summary><p>Você pode pedir o reembolso integral em até 7 dias corridos após a compra (direito de arrependimento, art. 49 do Código de Defesa do Consumidor), pela Kiwify ou pelo e-mail de contato. O prazo para o dinheiro voltar depende da forma de pagamento.</p></details>
+ <details id="acess"><summary>Acessibilidade</summary><p>A página funciona por teclado e leitor de tela, usa cores com bom contraste e botões com texto claro. Se encontrar alguma barreira, avise pelo e-mail de contato.</p></details>
+</div></footer>
+
+<script>
+(function(){
+var Q=[
+{q:"Você já tricotou alguma vez?",o:["Nunca, sou iniciante total","Já tentei e desisti","Sei um pouco, mas me perco"]},
+{q:"O que você mais quer fazer?",o:["Um cachecol ou um gorro","Presentes para a família","Um hobby relaxante","Peças para vender no futuro"]},
+{q:"Quanto tempo por dia você tem?",o:["15 a 20 minutos","30 a 40 minutos","Mais de 1 hora"]},
+{q:"Qual é a sua maior dificuldade?",o:["Não sei por onde começar","Meus pontos ficam apertados ou tortos","Tenho medo de errar","Não entendo as receitas"]},
+{q:"Você já tem agulhas e fio?",o:["Ainda não","Tenho, mas nunca usei","Sim, já uso"]}
+];
+var i=0,a=[];
+var $=function(id){return document.getElementById(id)};
+function render(){
+ var box=$("qbox");box.innerHTML="";
+ var q=Q[i];
+ $("qcount").textContent="Pergunta "+(i+1)+" de "+Q.length;
+ $("pfill").style.width=(i/Q.length*100)+"%";
+ $("pbar").setAttribute("aria-valuenow",i);
+ var g=document.createElement("div");g.setAttribute("role","group");g.setAttribute("aria-labelledby","qq");
+ var h=document.createElement("h2");h.id="qq";h.textContent=q.q;h.tabIndex=-1;g.appendChild(h);
+ q.o.forEach(function(t,k){
+  var b=document.createElement("button");b.type="button";b.className="opt";b.textContent=t;
+  b.addEventListener("click",function(){a.push(k);i++;if(i<Q.length){render();}else{finish();}});
+  g.appendChild(b);
+ });
+ box.appendChild(g);
+ if(i>0){h.focus({preventScroll:true});}
+}
+function finish(){
+ var T=["Você está começando do zero. E isso é ótimo!","Você já tentou, só faltava o método certo.","Você já tem uma base e quer segurança."];
+ var D=["O Ponto Certo mostra a ordem certa, do primeiro nó ao primeiro cachecol.","O guia explica tensão, amostra e como acertar o ponto sem apertar demais.","Você vai aprender a consertar erros sem desmanchar tudo.","O guia traz vocabulário e leitura de receitas explicados por extenso."];
+ var G=["Os projetos de cachecol e gorro foram pensados para o seu objetivo.","Você vai aprender a base para fazer peças com carinho para quem ama.","O plano de 7 dias cabe no seu ritmo.","Primeiro você domina a base e o acabamento, depois pode pensar em vender."];
+ var t=T[a[0]]+"";
+ var x=D[a[3]]+" "+G[a[1]];
+ if(a[4]===0){x+=" Ainda não tem material? A lista de compras já vem pronta.";}
+ $("rtitle").textContent=t;$("rtext").textContent=x;
+ $("pfill").style.width="100%";
+ $("quiz").hidden=true;$("load").hidden=false;window.scrollTo(0,0);
+ var F=["Analisando suas respostas…","Escolhendo os melhores passos para você…","Montando seu plano de 7 dias…","Quase pronto!"];
+ var p=0,k=0,bar=$("lfill"),msg=$("lmsg"),pc=$("lpct");
+ var iv=setInterval(function(){
+  p+=2;if(p>100){p=100;}
+  bar.style.width=p+"%";pc.textContent=p+"%";$("lpb").setAttribute("aria-valuenow",p);
+  var n=Math.min(F.length-1,Math.floor(p/25.01));
+  if(n!==k){k=n;msg.textContent=F[k];}
+  if(p>=100){clearInterval(iv);setTimeout(function(){$("load").hidden=true;$("result").hidden=false;window.scrollTo(0,0);$("goffer").focus({preventScroll:true});},350);}
+ },90);
+}
+$("goffer").addEventListener("click",function(){
+ $("result").hidden=true;$("offer").hidden=false;window.scrollTo(0,0);
+});
+$("ckok").addEventListener("click",function(){$("cknote").hidden=true;});
+document.querySelectorAll("[data-open]").forEach(function(l){
+ l.addEventListener("click",function(e){e.preventDefault();var d=$(l.getAttribute("data-open"));if(d){d.open=true;d.scrollIntoView({block:"center"});}});
+});
+render();
+})();
+</script>
+</body>
+</html>
