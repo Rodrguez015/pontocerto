@@ -51,13 +51,14 @@ details p{margin:10px 0 0;color:var(--mut);font-size:16px}
 .bar .btn{margin:0 auto;padding:13px;font-size:16px}
 .ck-note{background:var(--card);border-bottom:1px solid var(--line);padding:10px 0;font-size:14px;color:var(--mut)}
 .ck-note button{margin-left:8px;font:700 14px system-ui,Arial,sans-serif;padding:6px 12px;border-radius:8px;border:1px solid var(--cor);background:transparent;color:var(--cor);cursor:pointer}
+.ck-note #ckok{background:var(--cor);color:#fff;margin-left:0}
 footer{padding:28px 0 100px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.prog i{transition:none}}
 </style>
 </head>
 <body>
 
-<div class="ck-note" id="cknote" role="region" aria-label="Aviso de cookies"><div class="w">Esta página <b>não usa cookies</b> nem rastreia você. O checkout da Kiwify pode usar cookies próprios (veja a <a href="#cookies" data-open="cookies">política de cookies</a>).<button type="button" id="ckok">Entendi</button></div></div>
+<div class="ck-note" id="cknote" role="region" aria-label="Aviso de cookies"><div class="w">Usamos cookies de marketing (Pixel do Meta) para medir e melhorar nossos anúncios, <b>somente se você aceitar</b>. Veja a <a href="#cookies" data-open="cookies">política de cookies</a>.<br><button type="button" id="ckok">Aceitar</button><button type="button" id="ckno">Recusar</button></div></div>
 
 <main>
 <!-- QUIZ -->
@@ -71,7 +72,7 @@ footer{padding:28px 0 100px}
   <div class="small" id="qcount" aria-live="polite"></div>
   <div class="prog" role="progressbar" aria-label="Progresso do quiz" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" id="pbar"><i id="pfill"></i></div>
   <div id="qbox"></div>
-  <p class="small">Suas respostas ficam apenas no seu navegador: não coletamos nem enviamos nenhum dado.</p>
+  <p class="small">Suas respostas ficam apenas no seu navegador e não são enviadas a ninguém.</p>
  </div></section>
 </div>
 
@@ -188,9 +189,9 @@ footer{padding:28px 0 100px}
 <footer><div class="w small">
  <p><b>Contato e suporte:</b> <a href="mailto:igor241516@gmail.com">igor241516@gmail.com</a></p>
  <p>Material educativo. Os resultados variam conforme a prática de cada pessoa. Não exibimos depoimentos nem imagens de terceiros nesta página.</p>
- <details id="privacidade"><summary>Política de privacidade</summary><p>Esta página não coleta dados pessoais: o quiz roda no seu navegador e as respostas não são enviadas nem guardadas. Não usamos ferramentas de análise, pixels ou rastreadores. Ao clicar em comprar, você vai ao checkout da Kiwify, que coleta apenas os dados necessários para pagamento e entrega, conforme a política dela. Pela LGPD, você pode pedir acesso, correção ou exclusão de dados ao e-mail de contato acima.</p></details>
+ <details id="privacidade"><summary>Política de privacidade</summary><p>Esta página não pede nome, e-mail nem outros dados. O quiz roda no seu navegador e as respostas não são enviadas nem guardadas. Se você aceitar os cookies de marketing, o Pixel do Meta (Facebook e Instagram) registra que você visitou a página, concluiu o quiz ou clicou em comprar, junto com dados técnicos do seu navegador, para medirmos e melhorarmos nossos anúncios. Se recusar, o Pixel não é carregado. Ao clicar em comprar, você vai ao checkout da Kiwify, que coleta apenas os dados necessários para pagamento e entrega, conforme a política dela. Pela LGPD, você pode pedir acesso, correção ou exclusão de dados ao e-mail de contato acima.</p></details>
  <details id="termos"><summary>Termos de uso</summary><p>O Ponto Certo é um material educativo digital em PDF, para uso pessoal. É proibido revender, copiar, compartilhar ou distribuir o conteúdo sem autorização, pois ele é protegido por direitos autorais. Não garantimos resultados específicos, que dependem da prática de cada pessoa. Aplica-se a lei brasileira, com foro no domicílio do consumidor.</p></details>
- <details id="cookies"><summary>Política de cookies</summary><p>Esta página não define cookies nem usa armazenamento local. O checkout da Kiwify, que abre em outra página, pode usar cookies próprios; consulte a política dela.</p></details>
+ <details id="cookies"><summary>Política de cookies</summary><p>Guardamos no seu navegador apenas a sua escolha sobre cookies. Se você aceitar, o Pixel do Meta pode definir cookies de marketing para medir anúncios; se recusar, ele não é carregado. Você pode mudar de ideia limpando os dados do site no seu navegador. O checkout da Kiwify, que abre em outra página, pode usar cookies próprios; consulte a política dela.</p></details>
  <details id="reembolso"><summary>Política de reembolso</summary><p>Você pode pedir o reembolso integral em até 7 dias corridos após a compra (direito de arrependimento, art. 49 do Código de Defesa do Consumidor), pela Kiwify ou pelo e-mail de contato. O prazo para o dinheiro voltar depende da forma de pagamento.</p></details>
  <details id="acess"><summary>Acessibilidade</summary><p>A página funciona por teclado e leitor de tela, usa cores com bom contraste e botões com texto claro. Se encontrar alguma barreira, avise pelo e-mail de contato.</p></details>
 </div></footer>
@@ -230,6 +231,7 @@ function finish(){
  var x=D[a[3]]+" "+G[a[1]];
  if(a[4]===0){x+=" Ainda não tem material? A lista de compras já vem pronta.";}
  $("rtitle").textContent=t;$("rtext").textContent=x;
+ track("Lead");
  $("pfill").style.width="100%";
  $("quiz").hidden=true;$("load").hidden=false;window.scrollTo(0,0);
  var F=["Analisando suas respostas…","Escolhendo os melhores passos para você…","Montando seu plano de 7 dias…","Quase pronto!"];
@@ -245,7 +247,19 @@ function finish(){
 $("goffer").addEventListener("click",function(){
  $("result").hidden=true;$("offer").hidden=false;window.scrollTo(0,0);
 });
-$("ckok").addEventListener("click",function(){$("cknote").hidden=true;});
+var PIX="1209791265370039",loaded=false;
+function loadPixel(){
+ if(loaded){return;}loaded=true;
+ !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");
+ fbq("init",PIX);fbq("track","PageView");
+}
+function track(n){if(window.fbq){fbq("track",n);}}
+function saveC(v){try{localStorage.setItem("pc_consent",v);}catch(e){}}
+var c0=null;try{c0=localStorage.getItem("pc_consent");}catch(e){}
+if(c0==="yes"){loadPixel();$("cknote").hidden=true;}else if(c0==="no"){$("cknote").hidden=true;}
+$("ckok").addEventListener("click",function(){saveC("yes");$("cknote").hidden=true;loadPixel();});
+$("ckno").addEventListener("click",function(){saveC("no");$("cknote").hidden=true;});
+document.querySelectorAll('a[href*="kiwify"]').forEach(function(l){l.addEventListener("click",function(){track("InitiateCheckout");});});
 document.querySelectorAll("[data-open]").forEach(function(l){
  l.addEventListener("click",function(e){e.preventDefault();var d=$(l.getAttribute("data-open"));if(d){d.open=true;d.scrollIntoView({block:"center"});}});
 });
